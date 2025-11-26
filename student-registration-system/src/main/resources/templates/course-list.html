@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Course List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+</head>
+<body>
+<div class="container">
+    <h2>Available Courses</h2>
+    <form th:action="@{/courses}" method="get" class="mb-3">
+        <input type="text" name="keyword" class="form-control" placeholder="Search by course title"/>
+        <button type="submit" class="btn btn-primary mt-2">Search</button>
+    </form>
+    <a th:href="@{/courses/new}" class="btn btn-primary mb-3" th:if="${session.isAdmin}">Add New Course</a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Credits</th>
+            <th th:if="${session.isAdmin}">Admin Actions</th>
+            <th th:if="${session.userType == 'STUDENT'}">Student Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course : ${courses}">
+            <td th:text="${course.title}"></td>
+            <td th:text="${course.description}"></td>
+            <td th:text="${course.credits}"></td>
+            <td th:if="${session.isAdmin}">
+                <a th:href="@{/courses/edit/{id}(id=${course.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{/courses/delete/{id}(id=${course.id})}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+            <td th:if="${session.userType == 'STUDENT'}">
+                <a th:href="@{/courses/register/{id}(id=${course.id})}" class="btn btn-sm btn-success">Register</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
